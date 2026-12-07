@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Zia Ullah — Senior Full Stack Developer with 17+ years of experience. React, Next.js, Node.js, .NET, Azure Cloud & AI/RAG integration. Based in Pakistan, open to remote roles worldwide.">
+  <meta name="description" content="Zia Ullah — Senior Full Stack Developer with 17+ years of experience (React, Next.js, Node.js, .NET, Azure, AI/RAG) and researcher in machine learning for healthcare fraud detection at CUSIT, Pakistan. Open to remote roles and research collaboration.">
   <meta name="author" content="Zia Ullah">
-  <title>Zia Ullah — Senior Full Stack Developer</title>
+  <title>Zia Ullah — Senior Full Stack Developer &amp; Healthcare AI Researcher</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
@@ -366,11 +366,12 @@
   <div class="hero">
     <div class="hero-inner">
       <div class="hero-text">
-        <div class="hero-tag">Open to remote roles worldwide &middot; Available for technical writing &amp; collaborations</div>
-        <h1>Hi, I'm <span>Zia Ullah</span><br>Senior Full Stack Developer</h1>
+        <div class="hero-tag">Open to remote roles worldwide &middot; Research collaborations in healthcare AI</div>
+        <h1>Hi, I'm <span>Zia Ullah</span><br>Senior Full Stack Developer &amp; Healthcare AI Researcher</h1>
         <p class="hero-desc">
           17+ years building web and mobile applications for SaaS, healthcare, and e-commerce.
           Based in Pakistan, open to fully remote roles worldwide. Specializing in React, Next.js, Node.js, .NET, Azure, and AI/RAG integration.
+          Alongside development, I research how machine learning detects healthcare fraud, with a focus on reliable labels and leakage-free evaluation.
         </p>
         <div class="hero-btns">
           <a href="#contact" class="btn btn-primary">Get in touch</a>
@@ -427,11 +428,18 @@
             Outside my day job I'm the developer behind <a href="https://www.taltolk.se" target="_blank">taltolk.se</a>,
             an AI-powered translation SaaS, and I write technical tutorials published on
             <a href="https://www.freecodecamp.org/news/author/ziaullahzia/" target="_blank">freeCodeCamp</a> (6 articles, DA 91),
-            <a href="https://devops.com/author/zia-ullah/" target="_blank">DevOps.com</a> (3 articles, DA 68),
+            <a href="https://devops.com/author/zia-ullah/" target="_blank">DevOps.com</a> (DA 68),
             <a href="https://securityboulevard.com/author/zia-ullah/" target="_blank">Security Boulevard</a> (DA 65),
             <a href="https://stackabuse.com/building-a-real-time-ai-chat-feature-in-node-js-using-openais-streaming-api/" target="_blank">StackAbuse</a>,
             <a href="https://thefintechtimes.com/the-fraud-pattern-your-rules-engine-will-never-catch/" target="_blank">The Fintech Times</a>,
             Dev.to, and other developer publications.
+          </p>
+          <p>
+            I also do applied research at the Department of Computer Science, City University of Science and
+            Information Technology (CUSIT), Peshawar, on machine learning for healthcare fraud detection. My work
+            looks at where fraud labels come from, how data leakage inflates reported results, and how models should
+            be evaluated before payers rely on them. I am open to research collaborations and PhD opportunities in
+            this area.
           </p>
           <div class="about-links">
             <a href="https://www.linkedin.com/in/zia-ullah/" target="_blank" class="about-link">
@@ -454,6 +462,7 @@
             <li><span class="info-label">Current role</span><span class="info-value">Senior Full Stack Developer</span></li>
             <li><span class="info-label">Company</span><span class="info-value">ValueAdd Scandinavia AB</span></li>
             <li><span class="info-label">Education</span><span class="info-value">MSc Software Engineering</span></li>
+            <li><span class="info-label">Research</span><span class="info-value">ML for healthcare fraud (CUSIT)</span></li>
             <li><span class="info-label">Languages</span><span class="info-value">English, Swedish, Urdu, Hindi</span></li>
             <li><span class="info-label">Email</span><span class="info-value">zia.ullah@valueadd.se</span></li>
           </ul>
@@ -881,8 +890,31 @@
   <section id="academic">
     <div class="section-inner">
       <div class="section-label">Research</div>
-      <div class="section-title">Academic Projects</div>
+      <div class="section-title">Research &amp; Publications</div>
       <div class="articles-grid">
+
+        <div class="article-card">
+          <div class="article-tag">Systematic Review · Healthcare Fraud · Evaluation</div>
+          <div class="article-title">Where Do the Fraud Labels Come From? A Systematic Review of Label Provenance, Leakage Risk and Evaluation Practice in ML Healthcare Fraud Detection</div>
+          <div class="article-desc">
+            A PRISMA 2020 systematic review of more than 360 machine learning studies on healthcare fraud, waste and abuse.
+            It maps where fraud labels come from (exclusion lists, insurer decisions, rule-based and Kaggle-supplied labels),
+            how often evaluation designs leak information between training and test data, and what this means for the results reported in the field.
+          </div>
+          <a class="article-link" href="https://doi.org/10.17605/OSF.IO/QBK37" target="_blank" rel="noopener">Registered protocol on OSF →</a><br>
+          <span style="font-size: 0.8rem; color: var(--text2);">With Wahab Khan, CUSIT — in progress (2026)</span>
+        </div>
+
+        <div class="article-card">
+          <div class="article-tag">Explainable AI · Data Leakage · Open Source</div>
+          <div class="article-title">Is Your Fraud Model Learning Fraud or the Labelling Rule? An Explanation-Based Leakage Audit with SHAP and LIME</div>
+          <div class="article-desc">
+            Shows how SHAP and LIME explanations, combined with simple retraining tests, reveal when a fraud model has learned the rule
+            that created its labels instead of fraud itself. The method is released as <strong>leakaudit</strong>, a small Python package for auditing tabular classifiers.
+          </div>
+          <a class="article-link" href="https://github.com/ziaongit/leakaudit" target="_blank" rel="noopener">leakaudit on GitHub →</a><br>
+          <span style="font-size: 0.8rem; color: var(--text2);">With Wahab Khan, CUSIT — under review (2026)</span>
+        </div>
 
         <div class="article-card">
           <div class="article-tag">Deep Learning · Healthcare Fraud · Explainability</div>
@@ -898,7 +930,7 @@
 
         <div class="article-card">
           <div class="article-tag">Deep Learning · Healthcare · Security</div>
-          <div class="article-title">Improving Fraud Detection with Real-Time Accuracy Analysis Using Deep Learning in Healthcare</div>
+          <div class="article-title">Improving Fraud Detection with Real-Time Accuracy Analysis Using Deep Learning in Healthcare (MSc thesis)</div>
           <div class="article-desc">
             Developed a fraud detection model using deep learning to analyze healthcare data and identify anomalies in real time.
             Utilized the Healthcare Providers Data for Anomaly Detection dataset from Kaggle.
@@ -930,7 +962,7 @@
       <div class="section-title">Contact</div>
       <div class="contact-grid">
         <div>
-          <p class="contact-desc">Available for technical writing collaborations, guest posts, freelance projects, and open source contributions. Feel free to reach out.</p>
+          <p class="contact-desc">Available for remote development roles, research collaborations in healthcare AI, technical writing, freelance projects, and open source contributions. Feel free to reach out.</p>
           <div class="contact-items">
             <div class="contact-item">
               <span class="contact-icon">✉️</span>
@@ -991,7 +1023,7 @@
   </section>
 
   <footer>
-    <p>© 2026 Zia Ullah — Senior Full Stack Developer, Remote Worldwide</p>
+    <p>© 2026 Zia Ullah — Senior Full Stack Developer &amp; Healthcare AI Researcher, Remote Worldwide</p>
   </footer>
 
 </body>
