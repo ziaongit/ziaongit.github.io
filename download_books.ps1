@@ -7,3 +7,4 @@ Invoke-WebRequest -Uri "https://cdn.ilmkidunya.com//files/customfiles/2026/09/Is
 Invoke-WebRequest -Uri "https://cdn.ilmkidunya.com//files/customfiles/2026/10/Computer%20Science%2011th%20KPK%20Board.pdf" -OutFile "books/Class_11_Computer_Science_KPK.pdf"
 Invoke-WebRequest -Uri "https://cdn.ilmkidunya.com//files/customfiles/2026/10/computer-science-12th-Class.pdf" -OutFile "books/Class_12_Computer_Science_KPK.pdf"
 Invoke-WebRequest -Uri "https://cdn.ilmkidunya.com//files/customfiles/2026/10/12th%20Pak%20Studies%20KPK%20Board.pdf" -OutFile "books/Class_12_Pakistan_Studies_KPK.pdf"
+Invoke-WebRequest -Uri "https://cdn.ilmkidunya.com//files/customfiles/2026/10/Islamiat%20Lazmi%20KPK%20Board.pdf" -OutFile "books/Class_11_Islamiat_Lazmi_KPK.pdf"
