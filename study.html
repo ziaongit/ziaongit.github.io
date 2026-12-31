@@ -67,6 +67,14 @@ details.week[open]>summary::before{transform:rotate(90deg)}
 .bk ul li{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:4px 0;font-size:14px}
 .bk li a{font-size:13px}
 .bk .full{font-size:13px}
+.bp{background:#fff;border:1px solid var(--line);border-radius:14px;margin:0 0 10px;overflow:hidden}
+.bp>summary{cursor:pointer;padding:14px 16px;font-weight:700;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.bp>summary .bc{font-weight:400;font-size:13px;color:var(--muted);margin-left:auto}
+.bp .bpb{padding:0 16px 14px}
+.bp label{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}
+.bp input{width:20px;height:20px;accent-color:var(--ok)}
+.bp label span{flex:1}
+.bp .miss{background:#fff7e3;border-radius:8px;padding:8px 12px;font-size:13.5px;color:#6b4700;margin:0 0 8px}
 /* panel */
 .ov{position:fixed;inset:0;background:rgba(6,20,28,.55);opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
 .ov.on{opacity:1;pointer-events:auto}
@@ -110,14 +118,17 @@ footer{max-width:1100px;margin:0 auto;padding:0 16px 40px;font-size:13px;color:v
 <div class="prog"><span id="pt">0 of 156 days done</span><div class="bar"><i id="pb"></i></div><button class="btn" id="rs" type="button">Reset</button></div>
 <p class="hint">Tick a day when finished (saved in this browser). Tap a topic button to open study material. Use "AD IT path" for the Assistant Director IT exam.</p>
 </div>
-<div class="bk" style="margin-top:16px"><h4>Your path in 5 steps</h4>
+<div class="bk" style="margin-top:16px"><h4>Your path: study from the school books first</h4>
 <ol style="margin:0;padding-left:20px;font-size:14.5px">
-<li><b>Weeks 1-3:</b> read the Class 11 and Class 10 Computer Science chapters shown inside each week, then use the topic buttons for videos and MCQs.</li>
+<li><b>Weeks 1-3:</b> study from the books. Read the Class 11 and Class 10 Computer Science chapters shown inside each week, then use the topic buttons for videos and MCQs.</li>
 <li><b>Weeks 4-5:</b> C and C++ from the Class 10 and Class 12 books, then practise coding every day.</li>
 <li><b>Weeks 6-22:</b> university-level subjects. The school books cover databases (Week 8), operating systems (Week 10), networks (Week 12), software engineering (Week 15) and HTML (Week 19). Other weeks use the course links.</li>
 <li><b>Week 23:</b> Pakistan Studies and Islamiat chapters from the KPK books, plus English and general knowledge.</li>
 <li><b>Weeks 24-26:</b> revision, mock tests, final revision.</li></ol>
 <p class="hint" style="margin-top:8px">All books are on the <a href="books.html">Books page</a>. Class 9 Computer Science is not available here yet.</p></div>
+<h2 class="phase" style="margin-top:26px">School books checklist: Class 9 to 2nd year</h2>
+<p class="hint" style="margin:0 4px 10px">Tick each chapter when finished. The weeks below tell you when to read which chapter.</p>
+<div id="bookpath"></div>
 <div id="list"></div>
 </main>
 <footer>
@@ -190,7 +201,7 @@ function render(){
   if(!shown)list.appendChild(el("div","empty","No topics match your search."));
   updateProgress()}
 function updateProgress(){
-  const n=Object.keys(done).length,tot=WEEKS.length*6;
+  const n=Object.keys(done).filter(x=>x.indexOf("b:")!==0).length,tot=WEEKS.length*6;
   $("#pt").textContent=n+" of "+tot+" days done ("+Math.round(n/tot*100)+"%)";$("#pb").style.width=(n/tot*100)+"%";
   document.querySelectorAll("[data-wk]").forEach(s=>{const w=+s.dataset.wk;let c=0;for(let i=1;i<=6;i++)if(done[(w-1)*6+i])c++;s.textContent=c+"/6 days"})}
 function lk(label,url,tag){const a=el("a","lk");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.appendChild(el("span",null,label));if(tag)a.appendChild(el("em",null,tag));return a}
@@ -226,6 +237,24 @@ let allOpen=false;
 $("#exp").addEventListener("click",()=>{allOpen=!allOpen;document.querySelectorAll("details.week").forEach(d=>d.open=allOpen);$("#exp").textContent=allOpen?"Collapse all":"Expand all"});
 $("#rs").addEventListener("click",()=>{if(confirm("Clear all ticked days on this browser?")){done={};save();render()}});
 render();
+
+const BORDER=[["9CS","Class 9 Computer Science"],["10CS"],["11CS"],["12CS"],["9PS"],["10PS"],["12PS"],["10IS"]];
+function renderBooks(){
+  const box=$("#bookpath");box.innerHTML="";
+  const d9=el("details","bp");const s9=el("summary",null,"Class 9 Computer Science");d9.appendChild(s9);
+  const b9=el("div","bpb");const m=el("p","miss","This book is not on the site yet. Find it on the Books page (third-party link) or ask your school for the KPK Class 9 Computer Science textbook.");b9.appendChild(m);
+  const a9=el("a",null,"Open the Books page");a9.href="books.html";b9.appendChild(a9);d9.appendChild(b9);box.appendChild(d9);
+  ["10CS","11CS","12CS","9PS","10PS","12PS","10IS"].forEach(k=>{
+    const bk=BOOKS[k];if(!bk)return;
+    const d=el("details","bp");const sm=el("summary",null,bk.t);const cnt=el("span","bc","");sm.appendChild(cnt);d.appendChild(sm);
+    const body=el("div","bpb");const fa=el("a",null,"Open full book (PDF)");fa.href=bk.f;fa.target="_blank";fa.rel="noopener";body.appendChild(fa);
+    bk.c.forEach(c=>{const id="b:"+k+":"+c[0];const lb=el("label");const cb=el("input");cb.type="checkbox";cb.checked=!!done[id];
+      cb.addEventListener("change",()=>{if(cb.checked)done[id]=1;else delete done[id];save();upd();updateProgress()});
+      const sp=el("span",null,"Ch "+c[0]+": "+c[1]);const a=el("a",null,"chapter PDF");a.href=c[2];a.target="_blank";a.rel="noopener";
+      lb.appendChild(cb);lb.appendChild(sp);lb.appendChild(a);body.appendChild(lb)});
+    function upd(){cnt.textContent=bk.c.filter(c=>done["b:"+k+":"+c[0]]).length+"/"+bk.c.length+" chapters"}
+    upd();d.appendChild(body);box.appendChild(d)})}
+renderBooks();
 </script>
 </body>
 </html>
